@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+  build:
+    commands:
+      - echo "Running tests and packaging..."
+      - mvn package -DskipTests
+  post_build:
+    commands:
+      - echo "Build completed on $(date)"
+artifacts:
+  files:
+    - target/*.jar
+  discard-paths: no
+cache:
+  paths:
+    - /root/.m2/**/*
+

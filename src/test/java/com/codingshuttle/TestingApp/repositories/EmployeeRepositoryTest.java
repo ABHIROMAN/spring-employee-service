@@ -1,23 +1,18 @@
 package com.codingshuttle.TestingApp.repositories;
 
-import com.codingshuttle.TestingApp.TestContainerConfiguration;
-import com.codingshuttle.TestingApp.dto.EmployeeDto;
 import com.codingshuttle.TestingApp.entities.Employee;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@Import(TestContainerConfiguration.class)
 @DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 class EmployeeRepositoryTest {
 
     @Autowired
@@ -26,49 +21,39 @@ class EmployeeRepositoryTest {
     private Employee employee;
 
     @BeforeEach
-    void setUp() {
+    void setup() {
         employee = Employee.builder()
                 .id(1L)
-                .name("Anuj")
-                .email("anuj@gmail.com")
+                .name("Abhi")
+                .email("abhi@gmail.com")
                 .salary(100L)
                 .build();
+
     }
 
     @Test
     void testFindByEmail_whenEmailIsPresent_thenReturnEmployee() {
-//        Arrange, Given
+        // Arrange/Given
         employeeRepository.save(employee);
 
-//        Act, When
+        // Act/When
         List<Employee> employeeList = employeeRepository.findByEmail(employee.getEmail());
 
-//        Assert, Then
+        // Assert/Then
         assertThat(employeeList).isNotNull();
         assertThat(employeeList).isNotEmpty();
         assertThat(employeeList.get(0).getEmail()).isEqualTo(employee.getEmail());
     }
 
     @Test
-    void testFindByEmail_whenEmailIsNotFound_thenReturnEmptyEmployeeList() {
-//        Given
+    void testFindByEmail_whenEmailIsNotFound_thenReturnEmployeeList() {
+
+        //Given
         String email = "notPresent.123@gmail.com";
-//        When
+        //When
         List<Employee> employeeList = employeeRepository.findByEmail(email);
-//        Then
+        //Then
         assertThat(employeeList).isNotNull();
         assertThat(employeeList).isEmpty();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
